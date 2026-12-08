@@ -12,73 +12,73 @@
 
 #include "push_swap.h"
 
-void    sa(t_node **a_head)
+void    sa(t_stack *a)
 {
         int             temp;
-        t_node   *second;
 
-        if (!a_head || !*a_head || ((*a_head)->next == *a_head))
+        if (!a || !a->top || a->size <= 1)
                 return ;
-        second = (*a_head)->next;
-        temp = (*a_head)->data;
-        (*a_head)->data = second->data;
-        second->data = temp;
+        temp = a->top->data;
+        a->top->data = a->top->next->data;
+        a->top->next->data = temp;
         write (1, "sa\n", 3);
 }
 
-static void     push_to_a(t_node **a_head, t_node *node)
+static void     push_to_a(t_stack *a, t_node *node)
 {
         t_node   *a_last;
 
-        if (!*a_head)
+        if (a->size < 1)
         {
                 node->next = node;
                 node->previous = node;
-                *a_head = node;
+                a->top = node;
                 return ;
         }
-        a_last = (*a_head)->previous;
-        node->next = *a_head;
+        a_last = a->top->previous;
+        node->next = a->top;
         node->previous = a_last;
         a_last->next = node;
-        (*a_head)->previous = node;
-        *a_head = node;
+        a->top->previous = node;
+        a->top = node;
 }
 
-void    pa(t_node **a_head, t_node **b_head)
+void    pa(t_stack *a, t_stack *b)
 {
         t_node   *node;
         t_node   *b_next;
         t_node   *b_last;
 
-        if (!b_head || !*b_head || !a_head)
+        if (!b || !b->top || !a)
                 return ;
-        node = *b_head;
+        node = b->top;
         if (node->next == node)
-                *b_head = NULL;
+                b->top = NULL;
         else
         {
                 b_next = node->next;
                 b_last = node->previous;
                 b_next->previous = b_last;
                 b_last->next = b_next;
-                *b_head = b_next;
+                b->top = b_next;
         }
-        push_to_a(a_head, node);
+        push_to_a(a, node);
+        b->size--;
+        a->size++;
         write(1, "pa\n", 3);
 }
 
-void    ra(t_node **a_head)
+void    ra(t_stack *a)
 {
-        if (!a_head || !*a_head || (*a_head)->next == *a_head)
+        if (!a || !a->top || a->size <= 1)
                 return ;
-        *a_head = (*a_head)->next;
+        a->top = a->top->next;
         write (1, "ra\n", 3);
 }
-void    rra(t_node **a_head)
+void    rra(t_stack *a)
 {
-        if (!a_head || !*a_head || (*a_head)->next == *a_head)
+        if (!a || !a->top || a->size <= 1)
                 return ;
-        *a_head = (*a_head)->previous;
+        a->top = a->top->previous;
         write (1, "rra\n", 3);
 }
