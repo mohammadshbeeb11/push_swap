@@ -6,7 +6,7 @@
 /*   By: mshbib <mshbib@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:17:17 by mshbib            #+#    #+#             */
-/*   Updated: 2026/12/08 15:42:48 by mshbib           ###   ########.fr       */
+/*   Updated: 2026/12/09 15:48:53 by mshbib           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,22 @@ int	push(t_stack *stack, int data)
 	stack->top = new_node;
 	stack->size++;
 	return (1);
+}
+
+t_node	*pop(t_stack *stack)
+{
+	t_node	*temp;
+
+	if (!stack || stack->top == NULL)
+		return (NULL);
+	temp = stack->top;
+	stack->top = stack->top->next;
+	if (stack->top != NULL)
+		temp->next->previous = NULL;
+	temp->next = NULL;
+	temp->previous = NULL;
+	stack->size--;
+	return (temp);
 }
 
 int	populate_stack(t_stack *stack, char **arguments)

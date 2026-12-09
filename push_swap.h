@@ -6,7 +6,7 @@
 /*   By: mshbib <mshbib@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 13:18:31 by mshbib            #+#    #+#             */
-/*   Updated: 2026/12/08 15:46:18 by mshbib           ###   ########.fr       */
+/*   Updated: 2026/12/09 16:59:03 by mshbib           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,12 +37,9 @@ typedef struct s_stack
 # define INT_MIN -2147483648
 
 int		count_words(char const *str);
-char	*splitted_word(char const *str, int start, int end);
 void	free_result(char **result, int j);
-int		fill_result(char **result, char const *s, int word_count);
 char	**ft_split(char const *s);
 int		count_tokens(int argc, char **argv, int start);
-int		append_argument(char **result, char *argument, int *j);
 char	**split_arguments(int argc, char **argv, int start);
 int		is_valid_number(char *str);
 int		is_within_int_range(char *str);
@@ -50,12 +47,22 @@ int		has_duplicates(int *numbers, int size);
 int		ft_atoi(const char *nptr);
 int		validate_input(char **arguments, int size);
 void	error_exit(void);
-int		ft_strcmp(char *s1, char *s2);
-int		is_valid_strategy(char *strategy);
 int		parse_strategy(int argc, char **argv, char **strategy);
 t_stack	*init_stack(void);
 void	free_stack(t_stack *stack);
 int		push(t_stack *stack, int data);
 int		populate_stack(t_stack *stack, char **arguments);
+t_node	*pop(t_stack *stack);
+void	pa(t_stack	*stack_a, t_stack *stack_b);
+void	pb(t_stack	*stack_a, t_stack *stack_b);
+void	sa(t_stack	*stack_a);
+void	sb(t_stack	*stack_b);
+void	ss(t_stack *stack_a, t_stack *stack_b);
+void	ra(t_stack *stack_a);
+void	rb(t_stack *stack_b);
+void	rr(t_stack *stack_a, t_stack *stack_b);
+void	rra(t_stack *stack_a);
+void	rrb(t_stack *stack_b);
+void	rrr(t_stack *stack_a, t_stack *stack_b);
 
 #endif

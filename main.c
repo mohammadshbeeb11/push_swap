@@ -6,22 +6,30 @@
 /*   By: mshbib <mshbib@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 13:04:31 by mshbib            #+#    #+#             */
-/*   Updated: 2026/12/08 16:17:31 by mshbib           ###   ########.fr       */
+/*   Updated: 2026/12/09 17:12:38 by mshbib           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <stdio.h>
 
-void	print_stack(t_stack *stack)
+void	print_stack(t_stack *stack, char name)
 {
 	t_node	*current;
 
-	if (!stack)
+	if (!check_stack(stack))
+	{
+		printf("Stack %c: INVALID\n", name);
 		return ;
-	current = stack->top;
-	printf("Stack size: %d\n", stack->size);
+	}
+	printf("Stack %c (size: %d):\n", name, stack->size);
 	printf("TOP -> ");
+	current = stack->top;
+	if (!current)
+	{
+		printf("NULL\n");
+		return ;
+	}
 	while (current)
 	{
 		printf("%d", current->data);
@@ -30,6 +38,34 @@ void	print_stack(t_stack *stack)
 		current = current->next;
 	}
 	printf(" -> NULL\n");
+}
+
+int	check_stack(t_stack *stack)
+{
+	t_node	*current;
+	t_node	*previous;
+	int		i;
+
+	if (!stack || stack->size < 0)
+		return (0);
+	if (!stack->top)
+		return (stack->size == 0);
+	if (stack->top->previous != NULL)
+		return (0);
+	current = stack->top;
+	previous = NULL;
+	i = 0;
+	while (current != NULL)
+	{
+		if (current->previous != previous)
+			return (0);
+		i++;
+		if (i > stack->size)
+			return (0);
+		previous = current;
+		current = current->next;
+	}
+	return (stack->size == i);
 }
 
 int	main(int argc, char **argv)

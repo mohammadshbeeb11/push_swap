@@ -6,7 +6,7 @@
 /*   By: mshbib <mshbib@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:42:22 by mshbib            #+#    #+#             */
-/*   Updated: 2026/12/07 18:03:45 by mshbib           ###   ########.fr       */
+/*   Updated: 2026/12/09 16:57:14 by mshbib           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ int	count_words(const char *s)
 	return (count);
 }
 
-char	*splitted_word(char const *str, int start, int end)
+static char	*splitted_word(char const *str, int start, int end)
 {
 	char	*word;
 	int		i;
@@ -62,7 +62,7 @@ void	free_result(char **result, int j)
 	free(result);
 }
 
-int	fill_result(char **result, char const *s, int word_count)
+static int	fill_result(char **result, char const *s, int word_count)
 {
 	int	i;
 	int	j;

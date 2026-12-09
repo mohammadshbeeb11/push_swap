@@ -6,7 +6,7 @@
 /*   By: mshbib <mshbib@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:43:45 by mshbib            #+#    #+#             */
-/*   Updated: 2026/12/07 18:28:26 by mshbib           ###   ########.fr       */
+/*   Updated: 2026/12/09 16:58:57 by mshbib           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	count_tokens(int argc, char **argv, int start)
 	return (total);
 }
 
-int	append_argument(char **result, char *argument, int *j)
+static int	append_argument(char **result, char *argument, int *j)
 {
 	char	**split;
 	int		i;
