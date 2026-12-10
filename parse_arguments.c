@@ -6,13 +6,13 @@
 /*   By: mshbib <mshbib@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 20:09:13 by mshbib            #+#    #+#             */
-/*   Updated: 2026/12/09 16:58:21 by mshbib           ###   ########.fr       */
+/*   Updated: 2026/12/10 19:55:54 by mshbib           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	ft_strcmp(char *s1, char *s2)
+int	ft_strcmp(char *s1, char *s2)
 {
 	int	i;
 
