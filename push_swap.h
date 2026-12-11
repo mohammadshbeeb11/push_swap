@@ -6,7 +6,7 @@
 /*   By: mshbib <mshbib@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 13:18:31 by mshbib            #+#    #+#             */
-/*   Updated: 2026/12/11 20:43:01 by mshbib           ###   ########.fr       */
+/*   Updated: 2026/12/11 20:45:05 by mshbib           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,9 +76,6 @@ void		rrb(t_stack *stack_b);
 void		rrr(t_stack *stack_a, t_stack *stack_b);
 int			is_sorted(t_stack *stack);
 double		calculate_disorder(t_stack *stack);
-t_strategy	select_adaptive_strategy(double disorder);
-void		simple_sort(t_stack *stack_a, t_stack *stack_b);
-void		medium_sort(t_stack *stack_a, t_stack *stack_b);
-void		complex_sort(t_stack *stack_a, t_stack *stack_b);
+t_strategy	select_strategy(double disorder);
 
 #endif
