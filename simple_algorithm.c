@@ -67,7 +67,7 @@ void	selection_sort(t_stack *a, t_stack *b)
 		return ;
 	if (a->size == 2)
 	{
-		if (calculate_disorder(a) == 1)
+		if (compute_disorder(a) == 1)
 			sa(a);
 		return ;
 	}

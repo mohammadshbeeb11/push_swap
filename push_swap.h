@@ -74,7 +74,7 @@ void		rra(t_stack *stack_a);
 void		rrb(t_stack *stack_b);
 void		rrr(t_stack *stack_a, t_stack *stack_b);
 int			is_sorted(t_stack *stack);
-double		calculate_disorder(t_stack *stack);
+float		compute_disorder(t_stack *a);
 t_strategy	select_strategy(double disorder);
 void		case_3_elts(t_stack *a);
 
