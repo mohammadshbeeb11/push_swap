@@ -6,7 +6,7 @@
 /*   By: mshbib <mshbib@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 19:49:29 by mshbib            #+#    #+#             */
-/*   Updated: 2026/12/10 19:46:12 by mshbib           ###   ########.fr       */
+/*   Updated: 2026/12/11 15:07:13 by mshbib           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	error_exit(void)
 	exit(EXIT_FAILURE);
 }
 
-t_strategy	select_strategy(double disorder)
+t_strategy	select_adaptive_strategy(double disorder)
 {
 	if (!(disorder >= 0.0 && disorder <= 1.0))
 		return (STRATEGY_INVALID);

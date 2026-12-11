@@ -6,7 +6,7 @@
 /*   By: mshbib <mshbib@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 13:18:31 by mshbib            #+#    #+#             */
-/*   Updated: 2026/12/10 19:56:23 by mshbib           ###   ########.fr       */
+/*   Updated: 2026/12/11 20:32:30 by mshbib           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
 typedef struct s_node
 {
 	int				data;
+	int				index;
 	struct s_node	*next;
 	struct s_node	*previous;
 }	t_node;
@@ -75,6 +76,9 @@ void		rrb(t_stack *stack_b);
 void		rrr(t_stack *stack_a, t_stack *stack_b);
 int			is_sorted(t_stack *stack);
 double		calculate_disorder(t_stack *stack);
-t_strategy	select_strategy(double disorder);
+t_strategy	select_adaptive_strategy(double disorder);
+void		simple_sort(t_stack *stack_a, t_stack *stack_b);
+void		medium_sort(t_stack *stack_a, t_stack *stack_b);
+void		complex_sort(t_stack *stack_a, t_stack *stack_b);
 
 #endif

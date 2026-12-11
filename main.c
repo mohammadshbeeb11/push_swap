@@ -6,7 +6,7 @@
 /*   By: mshbib <mshbib@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 13:04:31 by mshbib            #+#    #+#             */
-/*   Updated: 2026/12/10 20:01:59 by mshbib           ###   ########.fr       */
+/*   Updated: 2026/12/11 15:44:39 by mshbib           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,27 +101,21 @@ int	main(int argc, char **argv)
 		error_exit();
 	}
 	if (ft_strcmp(strategy, "--simple") == 0)
-	{
-	}
+		simple_sort(stack_a, stack_b);
 	else if (ft_strcmp(strategy, "--medium") == 0)
-	{
-	}
+		medium_sort(stack_a, stack_b);
 	else if (ft_strcmp(strategy, "--complex") == 0)
-	{
-	}
+		complex_sort(stack_a, stack_b);
 	else
 	{
 		disorder = calculate_disorder(stack_a);
-		adaptive_strategy = select_strategy(disorder);
+		adaptive_strategy = select_adaptive_strategy(disorder);
 		if (adaptive_strategy == STRATEGY_LOW)
-		{
-		}
+			simple_sort(stack_a, stack_b);
 		else if (adaptive_strategy == STRATEGY_MEDIUM)
-		{
-		}
+			medium_sort(stack_a, stack_b);
 		else if (adaptive_strategy == STRATEGY_HIGH)
-		{
-		}
+			complex_sort(stack_a, stack_b);
 		else
 		{
 			free_stack(stack_a);
