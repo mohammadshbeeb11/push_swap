@@ -6,7 +6,7 @@
 /*   By: mshbib <mshbib@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 13:18:31 by mshbib            #+#    #+#             */
-/*   Updated: 2026/12/11 20:45:05 by mshbib           ###   ########.fr       */
+/*   Updated: 2026/12/12 17:56:50 by mshbib           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,10 +32,10 @@ typedef struct s_stack
 
 typedef enum e_strategy
 {
-	STRATEGY_INVALID,
-	STRATEGY_LOW,
-	STRATEGY_MEDIUM,
-	STRATEGY_HIGH
+	INVALID,
+	LOW,
+	MEDIUM,
+	HIGH
 }	t_strategy;
 
 # define STRATEGY_DEFAULT "--adaptive"
@@ -58,6 +58,7 @@ int			validate_input(char **arguments, int size);
 void		error_exit(void);
 int			ft_strcmp(char *s1, char *s2);
 int			parse_strategy(int argc, char **argv, char **strategy);
+t_strategy	select_adaptive_strategy(double disorder);
 t_stack		*init_stack(void);
 void		free_stack(t_stack *stack);
 int			push(t_stack *stack, int data);
@@ -75,7 +76,13 @@ void		rra(t_stack *stack_a);
 void		rrb(t_stack *stack_b);
 void		rrr(t_stack *stack_a, t_stack *stack_b);
 int			is_sorted(t_stack *stack);
-double		calculate_disorder(t_stack *stack);
-t_strategy	select_strategy(double disorder);
+float		compute_disorder(t_stack *a);
+void		case_3_elts(t_stack *a);
+void		selection_sort(t_stack *a, t_stack *b);
+void		assign_indices(t_stack *stack);
+int			get_bit(int index, int bit);
+void		radix_pass(t_stack *stack_a, t_stack *stack_b, int bit);
+int			get_max_bits(t_stack *stack);
+void		radix_sort(t_stack *stack_a, t_stack *stack_b);
 
 #endif
