@@ -6,7 +6,7 @@
 /*   By: mshbib <mshbib@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 19:28:06 by mshbib            #+#    #+#             */
-/*   Updated: 2026/12/09 15:48:44 by mshbib           ###   ########.fr       */
+/*   Updated: 2026/12/13 15:04:22 by mshbib           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static void	push_node(t_stack *stack, t_node *node)
 	stack->size++;
 }
 
-void	pa(t_stack	*stack_a, t_stack *stack_b)
+void	pa(t_stack	*stack_a, t_stack *stack_b, t_bench *bench)
 {
 	t_node	*temp;
 
@@ -38,9 +38,12 @@ void	pa(t_stack	*stack_a, t_stack *stack_b)
 		return ;
 	push_node(stack_a, temp);
 	write(1, "pa\n", 3);
+	if (!bench)
+		return ;
+	bench->pa += 1;
 }
 
-void	pb(t_stack	*stack_a, t_stack *stack_b)
+void	pb(t_stack	*stack_a, t_stack *stack_b, t_bench *bench)
 {
 	t_node	*temp;
 
@@ -51,4 +54,7 @@ void	pb(t_stack	*stack_a, t_stack *stack_b)
 		return ;
 	push_node(stack_b, temp);
 	write(1, "pb\n", 3);
+	if (!bench)
+		return ;
+	bench->pb += 1;
 }

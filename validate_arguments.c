@@ -6,13 +6,13 @@
 /*   By: mshbib <mshbib@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 18:45:13 by mshbib            #+#    #+#             */
-/*   Updated: 2026/12/07 20:05:55 by mshbib           ###   ########.fr       */
+/*   Updated: 2026/12/13 17:59:51 by mshbib           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	is_valid_number(char *str)
+static int	is_valid_number(char *str)
 {
 	int	i;
 
@@ -34,7 +34,7 @@ int	is_valid_number(char *str)
 	return (1);
 }
 
-int	is_within_int_range(char *str)
+static int	is_within_int_range(char *str)
 {
 	long	number;
 	long	limit;
@@ -63,7 +63,7 @@ int	is_within_int_range(char *str)
 	return (1);
 }
 
-int	has_duplicates(int *numbers, int size)
+static int	has_duplicates(int *numbers, int size)
 {
 	int	i;
 	int	j;

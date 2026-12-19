@@ -6,7 +6,7 @@
 /*   By: mshbib <mshbib@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 20:09:13 by mshbib            #+#    #+#             */
-/*   Updated: 2026/12/10 19:55:54 by mshbib           ###   ########.fr       */
+/*   Updated: 2026/12/19 15:55:21 by mshbib           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,19 +38,44 @@ static int	is_valid_strategy(char *strategy)
 	return (0);
 }
 
-int	parse_strategy(int argc, char **argv, char **strategy)
+int	is_benchmode(int argc, char **argv)
 {
+	int	i;
+
+	if (argc <= 1 || !argv || !argv[1])
+		return (0);
+	i = 1;
+	while (i < argc)
+	{
+		if (ft_strcmp(argv[i], "--bench") == 0)
+			return (1);
+		i++;
+	}
+	return (0);
+}
+
+int	get_args_start(int argc, char **argv, char **strategy)
+{
+	int	i;
+
 	if (argc <= 1 || !argv || !argv[1] || !strategy)
 		return (0);
+	i = 1;
 	*strategy = STRATEGY_DEFAULT;
-	if (argv[1][0] == '-' && argv[1][1] == '-')
+	while (i < argc && argv[i][0] == '-' && argv[i][1] == '-')
 	{
-		if (!is_valid_strategy(argv[1]))
+		if (ft_strcmp(argv[i], "--bench") == 0)
+		{
+			i++;
+			continue ;
+		}
+		if (is_valid_strategy(argv[i]))
+			*strategy = argv[i];
+		else
 			return (0);
-		*strategy = argv[1];
-		if (argc <= 2)
-			return (0);
-		return (2);
+		i++;
 	}
-	return (1);
+	if (i >= argc)
+		return (0);
+	return (i);
 }
