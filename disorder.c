@@ -30,42 +30,35 @@ int	is_sorted(t_stack *stack)
 	return (1);
 }
 
-static float	calc_dis(t_stack *a, int i, int j)
+static float	calc_dis(t_stack *a)
 {
-	t_node	*elts;
 	t_node	*outer;
+	t_node	*inner;
 	int		mistakes;
 	int		total_pairs;
 
 	outer = a->top;
 	mistakes = 0;
 	total_pairs = 0;
-	while (i < a->size)
+	while (outer)
 	{
-		elts = outer->next;
-		j = i + 1;
-		while (j < a->size)
+		inner = outer->next;
+		while (inner)
 		{
-			total_pairs++;
-			if (outer->data > elts->data)
+			if (outer->data > inner->data)
 				mistakes++;
-			elts = elts->next;
-			j++;
+			total_pairs++;
+			inner = inner->next;
 		}
 		outer = outer->next;
-		i++;
 	}
 	return ((float)mistakes / total_pairs);
 }
 
 float	compute_disorder(t_stack *a)
 {
-	int		i;
-	int		j;
 	t_node	*sec;
 
-	i = 0;
-	j = i + 1;
 	if (!a || !a->top || a->size <= 1)
 		return (0.0f);
 	sec = a->top->next;
@@ -75,5 +68,5 @@ float	compute_disorder(t_stack *a)
 			return (1.0f);
 		return (0.0f);
 	}
-	return (calc_dis(a, i, j));
+	return (calc_dis(a));
 }

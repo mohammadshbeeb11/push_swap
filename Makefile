@@ -2,40 +2,26 @@ NAME = push_swap
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
-LIBS_DIR = libs
-PRINTF_DIR = $(LIBS_DIR)/ft_printf
-PRINTF = $(PRINTF_DIR)/libftprintf.a
-
-INCLUDES = -I. -I$(PRINTF_DIR)
-
-SRCS = main.c \
-	parse_arguments.c split_arguments.c validate_arguments.c ft_split.c \
-	stack_init.c \
-	swap.c push.c rotate.c reverse_rotate.c \
-	selection_sort.c radix_sort.c sort_three.c disorder.c \
-	benchmark.c bench_output.c error_handling.c put.c
+SRCS = main.c parse_arguments.c split_arguments.c validate_arguments.c number_utils.c \
+	ft_split.c stack_init.c swap.c push.c rotate.c reverse_rotate.c \
+	selection_sort.c medium_sort.c radix_sort.c sort_three.c disorder.c \
+	assign_indices.c strategy.c benchmark.c bench_output.c error_handling.c put.c
 
 OBJS = $(SRCS:.c=.o)
-HEADER = push_swap.h
 
 all: $(NAME)
 
-$(NAME): $(PRINTF) $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) $(PRINTF) -o $(NAME)
+$(NAME): $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
-$(PRINTF):
-	$(MAKE) -C $(PRINTF_DIR)
-
-%.o: %.c $(HEADER)
-	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+%.o: %.c push_swap.h
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJS)
-	$(MAKE) -C $(PRINTF_DIR) clean
 
 fclean: clean
 	rm -f $(NAME)
-	$(MAKE) -C $(PRINTF_DIR) fclean
 
 re: fclean all
 

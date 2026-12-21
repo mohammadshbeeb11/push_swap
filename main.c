@@ -5,85 +5,70 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mshbib <mshbib@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/13 14:06:10 by mshbib            #+#    #+#             */
-/*   Updated: 2026/12/19 15:58:31 by mshbib           ###   ########.fr       */
+/*   Created: 2026/12/21 13:21:17 by mshbib            #+#    #+#             */
+/*   Updated: 2026/12/21 19:25:53 by mshbib           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static t_strategy	run_adaptive(t_stack *a, t_stack *b, t_bench *bench)
+static void	free_arguments(char **arguments)
 {
-	t_strategy	mode;
+	int	i;
 
-	mode = select_adaptive_strategy(compute_disorder(a));
-	if (mode == LOW)
-		selection_sort(a, b, bench);
-	else if (mode == MEDIUM)
-		medium_sort(a, b, bench);
-	else if (mode == HIGH)
-		radix_sort(a, b, bench);
-	return (mode);
+	i = 0;
+	if (!arguments)
+		return ;
+	while (arguments[i])
+		free(arguments[i++]);
+	free(arguments);
 }
 
-t_strategy	run_strategy(char *s, t_stack *a, t_stack *b, t_bench *bench)
+static int	prepare_stacks(char **args, int count, t_stack **a, t_stack **b)
 {
-	if (is_sorted(a))
-		return (LOW);
-	if (a->size <= 3 || ft_strcmp(s, STRATEGY_SIMPLE) == 0)
-		return (selection_sort(a, b, bench), LOW);
-	else if (ft_strcmp(s, STRATEGY_MEDIUM) == 0)
-		return (medium_sort(a, b, bench), MEDIUM);
-	else if (ft_strcmp(s, STRATEGY_COMPLEX) == 0)
-		return (radix_sort(a, b, bench), HIGH);
-	return (run_adaptive(a, b, bench));
-}
-
-static int	load_stacks(t_stack **a, t_stack **b, char **arguments)
-{
+	*a = NULL;
+	*b = NULL;
+	if (!validate_input(args, count))
+		return (0);
 	*a = init_stack();
 	*b = init_stack();
-	if (!*a || !*b || !populate_stack(*a, arguments))
+	if (!*a || !*b || !populate_stack(*a, args))
 	{
 		free_stack(*a);
 		free_stack(*b);
+		*a = NULL;
+		*b = NULL;
 		return (0);
 	}
 	return (1);
 }
 
+static int	run_program(int argc, char **argv)
+{
+	char	*strategy;
+	char	**args;
+	int		count;
+	t_stack	*a;
+	t_stack	*b;
+
+	if (!parse_options(argc, argv, &strategy))
+		return (error_exit(), 1);
+	count = count_tokens(argc, argv);
+	args = split_arguments(argc, argv);
+	if (count <= 0 || !args)
+		return (free_arguments(args), error_exit(), 1);
+	if (!prepare_stacks(args, count, &a, &b))
+		return (free_arguments(args), error_exit(), 1);
+	free_arguments(args);
+	execute_sort(strategy, a, b, is_benchmode(argc, argv));
+	free_stack(a);
+	free_stack(b);
+	return (0);
+}
+
 int	main(int argc, char **argv)
 {
-	char		**arguments;
-	char		*strategy;
-	t_stack		*stack_a;
-	t_stack		*stack_b;
-	int			n;
-	t_bench		*bench;
-	t_strategy	mode;
-	float		disorder;
-
-	if (argc < 2)
+	if (argc == 1)
 		return (0);
-	n = get_args_start(argc, argv, &strategy);
-	if (n == 0)
-		error_exit();
-	arguments = split_arguments(argc, argv, n);
-	if (!arguments)
-		error_exit();
-	n = count_tokens(argc, argv, n);
-	if (n <= 0 || !validate_input(arguments, n)
-		|| !load_stacks(&stack_a, &stack_b, arguments))
-		return (free_result(arguments, n), error_exit(), 1);
-	bench = malloc(sizeof(t_bench));
-	init_bench(bench);
-	disorder = compute_disorder(stack_a);
-	mode = run_strategy(strategy, stack_a, stack_b, bench);
-	if (is_benchmode(argc, argv))
-		print_bench_info(disorder, strategy, mode, bench);
-	free_stack(stack_a);
-	free_stack(stack_b);
-	free_result(arguments, n);
-	free(bench);
-	return (0);
+	return (run_program(argc, argv));
 }

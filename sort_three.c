@@ -6,7 +6,7 @@
 /*   By: mshbib <mshbib@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 18:59:58 by marvin            #+#    #+#             */
-/*   Updated: 2026/12/13 17:46:58 by mshbib           ###   ########.fr       */
+/*   Updated: 2026/12/21 19:19:55 by mshbib           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,15 @@ static void	sort_middle_max(t_stack *a, int x, int z, t_bench *bench)
 		rra(a, bench);
 }
 
-static void	sort_three_values(t_stack *a, int x, int y, int z, t_bench *bench)
+static void	sort_three_values(t_stack *a, t_bench *bench)
 {
+	int	x;
+	int	y;
+	int	z;
+
+	x = a->top->data;
+	y = a->top->next->data;
+	z = a->top->next->next->data;
 	if (x > y && y < z)
 	{
 		if (x < z)
@@ -52,5 +59,5 @@ void	case_3_elts(t_stack *a, t_bench *bench)
 	x = a->top->data;
 	y = a->top->next->data;
 	z = a->top->next->next->data;
-	sort_three_values(a, x, y, z, bench);
+	sort_three_values(a, bench);
 }

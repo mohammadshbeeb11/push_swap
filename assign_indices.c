@@ -1,31 +1,37 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   handling.c                                         :+:      :+:    :+:   */
+/*   assign_indices.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mshbib <mshbib@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/07 19:49:29 by mshbib            #+#    #+#             */
-/*   Updated: 2026/12/12 17:57:18 by mshbib           ###   ########.fr       */
+/*   Created: 2026/12/19 20:34:22 by mshbib            #+#    #+#             */
+/*   Updated: 2026/12/19 20:38:30 by mshbib           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	error_exit(void)
+void	assign_indices(t_stack *stack)
 {
-	write(2, "Error\n", 6);
-	exit(EXIT_FAILURE);
-}
+	t_node	*current;
+	t_node	*temp;
+	int		index;
 
-t_strategy	select_adaptive_strategy(double disorder)
-{
-	if (!(disorder >= 0.0 && disorder <= 1.0))
-		return (INVALID);
-	else if (disorder < 0.2)
-		return (LOW);
-	else if (disorder < 0.5)
-		return (MEDIUM);
-	else
-		return (HIGH);
+	if (!stack || stack->size < 1)
+		return ;
+	current = stack->top;
+	while (current != NULL)
+	{
+		index = 0;
+		temp = stack->top;
+		while (temp != NULL)
+		{
+			if (current->data > temp->data)
+				index++;
+			temp = temp->next;
+		}
+		current->index = index;
+		current = current->next;
+	}
 }

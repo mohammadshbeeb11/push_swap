@@ -23,9 +23,7 @@ void	print_operation_counts(int fd, t_bench *bench)
 {
 	long	total;
 
-	total = bench->sa + bench->sb + bench->ss + bench->pa + bench->pb
-		+ bench->ra + bench->rb + bench->rr
-		+ bench->rra + bench->rrb + bench->rrr;
+	total = get_total_operations(bench);
 	ft_putstr_fd("[bench] ", fd);
 	ft_putstr_fd("total_ops: ", fd);
 	ft_putnbr_fd((int)total, fd);
@@ -44,6 +42,7 @@ void	print_operation_counts(int fd, t_bench *bench)
 	print_one("rra: ", bench->rra, fd);
 	print_one("rrb: ", bench->rrb, fd);
 	print_one("rrr: ", bench->rrr, fd);
+	ft_putchar_fd('\n', fd);
 }
 
 void	print_bench_info(float dis, char *st, t_strategy mode, t_bench *bench)

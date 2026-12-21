@@ -6,42 +6,19 @@
 /*   By: mshbib <mshbib@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 14:27:32 by mshbib            #+#    #+#             */
-/*   Updated: 2026/12/13 17:44:49 by mshbib           ###   ########.fr       */
+/*   Updated: 2026/12/19 20:35:29 by mshbib           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-static void	assign_indices(t_stack *stack)
-{
-	t_node	*current;
-	t_node	*temp;
-	int		index;
-
-	if (!stack || stack->size < 1)
-		return ;
-	current = stack->top;
-	while (current != NULL)
-	{
-		index = 0;
-		temp = stack->top;
-		while (temp != NULL)
-		{
-			if (current->data > temp->data)
-				index++;
-			temp = temp->next;
-		}
-		current->index = index;
-		current = current->next;
-	}
-}
 
 static int	get_bit(int index, int bit)
 {
 	return (index >> bit & 1);
 }
 
-static void	radix_pass(t_stack *stack_a, t_stack *stack_b, int bit, t_bench *bench)
+static void	radix_pass(t_stack *stack_a, t_stack *stack_b, int bit,
+		t_bench *bench)
 {
 	int	original_size;
 	int	i;

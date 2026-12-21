@@ -6,7 +6,7 @@
 /*   By: mshbib <mshbib@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 13:18:31 by mshbib            #+#    #+#             */
-/*   Updated: 2026/12/19 17:07:00 by mshbib           ###   ########.fr       */
+/*   Updated: 2026/12/21 19:17:47 by mshbib           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,9 @@
 # define STRATEGY_MEDIUM "--medium"
 # define STRATEGY_COMPLEX "--complex"
 # define STRATEGY_BENCH "--bench"
-# define INT_MAX 2147483647
+
 # define INT_MIN -2147483648
+# define INT_MAX 2147483647
 
 typedef struct s_bench
 {
@@ -61,18 +62,21 @@ typedef enum e_strategy
 	HIGH
 }	t_strategy;
 
-t_strategy	run_strategy(char *s, t_stack *a, t_stack *b, t_bench *bench);
+void		execute_sort(char *strategy, t_stack *a, t_stack *b, int b_mode);
 
 int			ft_strcmp(char *s1, char *s2);
 int			is_benchmode(int argc, char **argv);
-int			get_args_start(int argc, char **argv, char **strategy);
 int			count_words(char const *str);
 char		**ft_split(char const *s);
 void		free_result(char **result, int j);
-int			count_tokens(int argc, char **argv, int start);
-char		**split_arguments(int argc, char **argv, int start);
+int			parse_options(int argc, char **argv, char **strategy);
+int			is_option_flag(char *arg);
+int			count_tokens(int argc, char **argv);
+char		**split_arguments(int argc, char **argv);
 int			ft_atoi(const char *nptr);
+int			is_valid_int(char *str);
 int			validate_input(char **arguments, int size);
+void		assign_indices(t_stack *stack);
 
 t_stack		*init_stack(void);
 void		free_stack(t_stack *stack);
@@ -111,7 +115,6 @@ void		print_bench_info(float dis, char *st, t_strategy mode, t_bench *bn);
 void		ft_putchar_fd(char c, int fd);
 void		ft_putnbr_fd(int n, int fd);
 void		ft_putstr_fd(char *s, int fd);
-void		ft_putendl_fd(char *s, int fd);
 void		error_exit(void);
 
 #endif
