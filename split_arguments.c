@@ -6,7 +6,7 @@
 /*   By: mshbib <mshbib@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:43:45 by mshbib            #+#    #+#             */
-/*   Updated: 2026/12/21 19:27:58 by mshbib           ###   ########.fr       */
+/*   Updated: 2026/12/22 13:11:12 by mshbib           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,8 @@ int	count_tokens(int argc, char **argv)
 	{
 		if (!is_option_flag(argv[i]))
 		{
-			if (count_words(argv[i]) > INT_MAX - total)
+			if (count_words(argv[i]) > INT_MAX - total
+				|| count_words(argv[i]) <= 0)
 				return (-1);
 			total += count_words(argv[i]);
 		}

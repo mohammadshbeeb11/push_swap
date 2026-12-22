@@ -6,7 +6,7 @@
 /*   By: mshbib <mshbib@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 18:59:58 by marvin            #+#    #+#             */
-/*   Updated: 2026/12/21 19:19:55 by mshbib           ###   ########.fr       */
+/*   Updated: 2026/12/22 13:10:33 by mshbib           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,14 +50,7 @@ static void	sort_three_values(t_stack *a, t_bench *bench)
 
 void	case_3_elts(t_stack *a, t_bench *bench)
 {
-	int	x;
-	int	y;
-	int	z;
-
 	if (!a || !a->top || a->size != 3)
 		return ;
-	x = a->top->data;
-	y = a->top->next->data;
-	z = a->top->next->next->data;
 	sort_three_values(a, bench);
 }
